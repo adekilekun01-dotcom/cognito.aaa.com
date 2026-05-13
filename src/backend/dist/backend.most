@@ -1,0 +1,714 @@
+// Version: 3.0.0
+type AiQualityMetadata__273109068 =
+  {
+    gradeLetter : Text;
+    qualityScore : Float;
+    sentimentLabel : Text;
+    wordCount : Nat
+  };
+type AiTwinSubscriptionStatus__716767721 = {#active; #cancelled};
+type AiTwinSubscription__812739050 =
+  {
+    coachId : Text;
+    id : Text;
+    monthlyFee : Nat;
+    startDate : Timestamp__301639476;
+    var status : AiTwinSubscriptionStatus__716767721;
+    subscriber : UserId__158757552
+  };
+type AnonymizationLog__427784082 =
+  {
+    acceptanceId : LeaseAcceptanceId__951623518;
+    anonymizedAt : Timestamp__301639476;
+    id : Nat;
+    piiFieldsRemoved : [Text];
+    userId : UserId__158757552
+  };
+type BillingRecordStatus__515122519 = {#failed; #paid; #pending; #refunded};
+type BillingRecord__377158590 =
+  {
+    amount : Nat;
+    currency : Text;
+    id : Text;
+    status : BillingRecordStatus__515122519;
+    stripeChargeId : Text;
+    stripeSessionId : Text;
+    subscriptionRef : Text;
+    subscriptionType : SubscriptionType__1013777653;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type CategoryId__14729845 = Nat;
+type Category__693188987 =
+  {
+    createdAt : Timestamp__301639476;
+    var description : Text;
+    var displayOrder : Nat;
+    var icon : Text;
+    id : CategoryId__14729845;
+    var isActive : Bool;
+    var name : Text;
+    var rewardRate : Nat;
+    var updatedAt : Timestamp__301639476
+  };
+type CoachClientRelationship__31439561 =
+  {
+    clientId : UserId__158757552;
+    coachId : UserId__158757552;
+    monthlyFee : Nat;
+    startDate : Timestamp__301639476;
+    var status : CoachClientStatus__581420327
+  };
+type CoachClientStatus__581420327 = {#active; #inactive};
+type CoachProfile__100319982 =
+  {
+    var bio : Text;
+    coach : UserId__158757552;
+    createdAt : Timestamp__301639476;
+    var displayName : Text;
+    id : Text;
+    var isActive : Bool;
+    var monthlyFee : Nat;
+    var rating : Float;
+    var specialty : Text;
+    var subscriberCount : Nat
+  };
+type CompanyDataRequest__344419162 =
+  {
+    var adminNote : ?Text;
+    var approvedAt : ?Timestamp__301639476;
+    var companyName : Text;
+    var compensationPerUser : Nat;
+    var dataTypes : [Text];
+    var description : Text;
+    var durationDays : Nat;
+    id : CompanyRequestId__845056555;
+    var linkedPriorRequestId : ?CompanyRequestId__845056555;
+    var monthlyPriceCredits : Nat;
+    var privacyAssuranceStatement : Text;
+    var requestedDataTypes : [Text];
+    var status : CompanyRequestStatus__409884959;
+    submittedAt : Timestamp__301639476;
+    submittedBy : CompanyId__904278326;
+    var targetCohortSize : Nat;
+    var useCase : Text
+  };
+type CompanyId__904278326 = Principal;
+type CompanyInvoiceId__717557611 = Nat;
+type CompanyInvoice__101116511 =
+  {
+    amountCharged : Nat;
+    id : CompanyInvoiceId__717557611;
+    netToUsers : Nat;
+    var paidAt : ?Timestamp__301639476;
+    platformFee : Nat;
+    requestId : CompanyRequestId__845056555;
+    var status : InvoiceStatus__1019177492
+  };
+type CompanyProfileStatus__1029067982 =
+  {#active; #pending_approval; #suspended};
+type CompanyProfile__209218793 =
+  {
+    var companyName : Text;
+    var contactEmail : Text;
+    createdAt : Timestamp__301639476;
+    id : CompanyId__904278326;
+    var industry : Text;
+    var status : CompanyProfileStatus__1029067982;
+    var website : Text
+  };
+type CompanyRequestId__845056555 = Nat;
+type CompanyRequestStatus__409884959 = {#approved; #pending; #rejected};
+type ContributionId__128687992 = Nat;
+type ContributionStatus__589853553 = {#approved; #pending; #rejected};
+type ContributionType__234455655 =
+  {#opinion; #preference; #structured; #text};
+type Contribution__341781706 =
+  {
+    var adminNote : Text;
+    aiQualityMetadata : ?AiQualityMetadata__273109068;
+    categoryId : CategoryId__14729845;
+    var content : Text;
+    contributionType : ContributionType__234455655;
+    createdAt : Timestamp__301639476;
+    id : ContributionId__128687992;
+    var rewardAllocated : Nat;
+    var status : ContributionStatus__589853553;
+    var updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type CredentialClaimId__238679952 = Nat;
+type CredentialClaimStatus__481546574 = {#pending; #rejected; #verified};
+type CredentialClaim__760837756 =
+  {
+    var adminNote : ?Text;
+    credentialType : CredentialType__625138592;
+    id : CredentialClaimId__238679952;
+    var reviewedAt : ?Timestamp__301639476;
+    var status : CredentialClaimStatus__481546574;
+    submittedAt : Timestamp__301639476;
+    userId : UserId__158757552;
+    userStatement : Text
+  };
+type CredentialId__996247745 = Nat;
+type CredentialShareRecord__1004725021 =
+  {
+    credentialId : Text;
+    credentialType : Text;
+    holderPrincipal : Principal;
+    isRevoked : Bool;
+    sharedAt : Timestamp__301639476;
+    verificationUrl : Text
+  };
+type CredentialType__625138592 = Text;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvoiceStatus__1019177492 = {#paid; #pending; #refunded};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LeaseAcceptanceId__951623518 = Nat;
+type LeaseAcceptanceStatus__600146580 = {#active; #ended};
+type LeaseDecline__476299900 =
+  {
+    declinedAt : Timestamp__301639476;
+    offerId : LeaseOfferId__768404159;
+    userId : UserId__158757552
+  };
+type LeaseOfferId__768404159 = Nat;
+type LeaseOfferStatus__503255259 = {#active; #cancelled; #expired};
+type LeaseOffer__589267457 =
+  {
+    companyName : Text;
+    dataTypes : [Text];
+    description : Text;
+    durationDays : Nat;
+    expiresAt : Timestamp__301639476;
+    id : LeaseOfferId__768404159;
+    monthlyPriceCredits : Nat;
+    requestId : CompanyRequestId__845056555;
+    startedAt : Timestamp__301639476;
+    var status : LeaseOfferStatus__503255259
+  };
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MessagingEntry__655407835 =
+  {key : Text; var updatedAt : Timestamp__301639476; var value : Text};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldSocialLinks__943146016 =
+  {
+    discordUrl : ?Text;
+    githubUrl : ?Text;
+    instagramUrl : ?Text;
+    linkedinUrl : ?Text;
+    twitterUrl : ?Text;
+    youtubeUrl : ?Text
+  };
+type OldTimestamp__27916213 = Int;
+type OldUserId__580276348 = Principal;
+type OldUserProfile__416069324 =
+  {
+    var approvedContributions : Nat;
+    var contributionCount : Nat;
+    createdAt : OldTimestamp__27916213;
+    var displayName : Text;
+    var email : Text;
+    id : OldUserId__580276348;
+    var isSuspended : Bool;
+    var role : OldUserRole__889293160;
+    var socialLinks : OldSocialLinks__943146016;
+    var stake : Nat;
+    var tier : OldUserTier__260401210;
+    var totalEarnings : Nat;
+    var updatedAt : OldTimestamp__27916213
+  };
+type OldUserRole__889293160 = {#admin; #company; #guest; #user};
+type OldUserTier__260401210 = {#bronze; #gold; #silver};
+type OldVerifiedCredential__509854409 =
+  {
+    credentialType : Text;
+    var expiresAt : OldTimestamp__27916213;
+    id : Nat;
+    issuedAt : OldTimestamp__27916213;
+    proofHash : Text;
+    var renewedAt : ?OldTimestamp__27916213;
+    userId : OldUserId__580276348
+  };
+type PlatformFeeLog__413258055 =
+  {
+    amount : Nat;
+    collectedAt : Timestamp__301639476;
+    id : Text;
+    leaseAcceptanceId : Nat
+  };
+type PrivateSession__299544271 =
+  {
+    clientId : UserId__158757552;
+    coachId : UserId__158757552;
+    createdAt : Timestamp__301639476;
+    var encryptedPayload : Text;
+    id : Text;
+    var isEncrypted : Bool;
+    var lastActivity : Timestamp__301639476;
+    var messageCount : Nat;
+    var payloadHash : Text;
+    var updatedAt : Timestamp__301639476
+  };
+type RatingId__435167965 = Nat;
+type SessionKey__713647930 = {publicKeyHint : Text; sessionId : Text};
+type SocialLinks__657408066 =
+  {
+    discordUrl : ?Text;
+    githubUrl : ?Text;
+    instagramUrl : ?Text;
+    linkedinUrl : ?Text;
+    twitterUrl : ?Text;
+    youtubeUrl : ?Text
+  };
+type StripeCustomer__323382688 =
+  {
+    var billingStatus : SubscriptionBillingStatus__95917079;
+    var brand : Text;
+    createdAt : Timestamp__301639476;
+    var expMonth : Nat;
+    var expYear : Nat;
+    var last4 : Text;
+    stripeCustomerId : Text;
+    var stripeSubscriptionId : Text;
+    var updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type SubscriptionBillingStatus__95917079 =
+  {#active; #cancelled; #past_due; #payment_failed};
+type SubscriptionType__1013777653 =
+  {#aiTwin; #clientSeat; #coachVault; #userVault};
+type Timestamp__301639476 = Int;
+type UserDataLeaseAcceptance__1040533410 =
+  {
+    acceptedAt : Timestamp__301639476;
+    var anonymizationProofHash : ?Text;
+    var endedAt : ?Timestamp__301639476;
+    id : LeaseAcceptanceId__951623518;
+    offerId : LeaseOfferId__768404159;
+    var status : LeaseAcceptanceStatus__600146580;
+    var totalEarnedCredits : Nat;
+    userId : UserId__158757552
+  };
+type UserId__158757552 = Principal;
+type UserProfile__277265826 =
+  {
+    var approvedContributions : Nat;
+    var contributionCount : Nat;
+    createdAt : Timestamp__301639476;
+    var displayName : Text;
+    var email : Text;
+    id : UserId__158757552;
+    var isSuspended : Bool;
+    var role : UserRole__451090586;
+    var socialLinks : SocialLinks__657408066;
+    var stake : Nat;
+    var tier : UserTier__529573935;
+    var totalEarnings : Nat;
+    var updatedAt : Timestamp__301639476
+  };
+type UserRating__21367961 =
+  {
+    createdAt : Timestamp__301639476;
+    id : RatingId__435167965;
+    rated : UserId__158757552;
+    rater : UserId__158757552;
+    stars : Nat;
+    var updatedAt : Timestamp__301639476
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__451090586 = {#admin; #company; #guest; #user};
+type UserTier__529573935 = {#bronze; #gold; #silver};
+type VaultEntry__77199084 =
+  {
+    createdAt : Timestamp__301639476;
+    dataHash : Text;
+    encryptedData : Text;
+    id : Text;
+    owner : UserId__158757552;
+    var updatedAt : Timestamp__301639476
+  };
+type VaultSubscriptionStatus__230467026 = {#active; #cancelled; #suspended};
+type VaultSubscription__381044098 =
+  {
+    id : Text;
+    monthlyFee : Nat;
+    var nextBillingDate : Timestamp__301639476;
+    owner : UserId__158757552;
+    startDate : Timestamp__301639476;
+    var status : VaultSubscriptionStatus__230467026;
+    vaultType : VaultType__656766074
+  };
+type VaultType__656766074 = {#coach; #user};
+type VerifiedCredential__57173105 =
+  {
+    credentialType : CredentialType__625138592;
+    var expiresAt : Timestamp__301639476;
+    id : CredentialId__996247745;
+    issuedAt : Timestamp__301639476;
+    proofHash : Text;
+    var renewedAt : ?Timestamp__301639476;
+    userId : UserId__158757552
+  };
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable aiTwinSubCounter : {var value : Nat};
+  stable aiTwinSubscriptions :
+    {
+      var root : Node__46230540<Text, AiTwinSubscription__812739050>;
+      var size : Nat__490723111
+    };
+  stable anonymizationLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AnonymizationLog__427784082]];
+      var elementIndex : Nat__490723111
+    };
+  stable billingCounter : {var value : Nat};
+  stable billingRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BillingRecord__377158590]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var root : Node__46230540<CategoryId__14729845, Category__693188987>;
+      var size : Nat__490723111
+    };
+  stable coachClientRelationships :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CoachClientRelationship__31439561]];
+      var elementIndex : Nat__490723111
+    };
+  stable coachProfiles :
+    {
+      var root : Node__46230540<Text, CoachProfile__100319982>;
+      var size : Nat__490723111
+    };
+  stable companyInvoices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CompanyInvoice__101116511]];
+      var elementIndex : Nat__490723111
+    };
+  stable companyProfiles :
+    {
+      var root :
+        Node__46230540<CompanyId__904278326, CompanyProfile__209218793>;
+      var size : Nat__490723111
+    };
+  stable companyRequests :
+    {
+      var root :
+        Node__46230540<CompanyRequestId__845056555,
+                        CompanyDataRequest__344419162>;
+      var size : Nat__490723111
+    };
+  stable contributions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Contribution__341781706]];
+      var elementIndex : Nat__490723111
+    };
+  stable credentialClaims :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CredentialClaim__760837756]];
+      var elementIndex : Nat__490723111
+    };
+  stable credentialShares :
+    {
+      var root : Node__46230540<Text, CredentialShareRecord__1004725021>;
+      var size : Nat__490723111
+    };
+  stable credentialTypes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Text]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseAcceptances :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserDataLeaseAcceptance__1040533410]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseDeclines :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LeaseDecline__476299900]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseOffers :
+    {
+      var root :
+        Node__46230540<LeaseOfferId__768404159, LeaseOffer__589267457>;
+      var size : Nat__490723111
+    };
+  stable messaging :
+    {
+      var root : Node__46230540<Text, MessagingEntry__655407835>;
+      var size : Nat__490723111
+    };
+  stable nextAcceptanceId : {var value : Nat};
+  stable nextCategoryId : {var value : Nat};
+  stable nextClaimId : {var value : Nat};
+  stable nextContributionId : {var value : Nat};
+  stable nextCredentialId : {var value : Nat};
+  stable nextInvoiceId : {var value : Nat};
+  stable nextLeaseOfferId : {var value : Nat};
+  stable nextLogId : {var value : Nat};
+  stable nextRatingId : {var value : Nat};
+  stable nextRequestId : {var value : Nat};
+  stable platformFeeCounter : {var value : Nat};
+  stable platformFeeLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PlatformFeeLog__413258055]];
+      var elementIndex : Nat__490723111
+    };
+  stable ratings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserRating__21367961]];
+      var elementIndex : Nat__490723111
+    };
+  stable rewardConfig :
+    {
+      var baseReward : Nat;
+      var bronzeMultiplierBps : Nat;
+      var goldMultiplierBps : Nat;
+      var goldThreshold : Nat;
+      var silverMultiplierBps : Nat;
+      var silverThreshold : Nat
+    };
+  stable sessionKeys :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SessionKey__713647930]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root : Node__46230540<Text, PrivateSession__299544271>;
+      var size : Nat__490723111
+    };
+  stable var stripeConfig : {allowedCountries : [Text]; secretKey : Text};
+  stable stripeCustomers :
+    {
+      var root : Node__46230540<UserId__158757552, StripeCustomer__323382688>;
+      var size : Nat__490723111
+    };
+  in users : Map__605269027<OldUserId__580276348, OldUserProfile__416069324>;
+  stable vaultEntries :
+    {
+      var root : Node__46230540<Text, VaultEntry__77199084>;
+      var size : Nat__490723111
+    };
+  stable vaultEntryCounter : {var value : Nat};
+  stable vaultSubscriptions :
+    {
+      var root : Node__46230540<Text, VaultSubscription__381044098>;
+      var size : Nat__490723111
+    };
+  in verifiedCredentials : List__415060402<OldVerifiedCredential__509854409>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable aiTwinSubCounter : {var value : Nat};
+  stable aiTwinSubscriptions :
+    {
+      var root : Node__46230540<Text, AiTwinSubscription__812739050>;
+      var size : Nat__490723111
+    };
+  stable anonymizationLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AnonymizationLog__427784082]];
+      var elementIndex : Nat__490723111
+    };
+  stable billingCounter : {var value : Nat};
+  stable billingRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BillingRecord__377158590]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var root : Node__46230540<CategoryId__14729845, Category__693188987>;
+      var size : Nat__490723111
+    };
+  stable coachClientRelationships :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CoachClientRelationship__31439561]];
+      var elementIndex : Nat__490723111
+    };
+  stable coachProfiles :
+    {
+      var root : Node__46230540<Text, CoachProfile__100319982>;
+      var size : Nat__490723111
+    };
+  stable companyInvoices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CompanyInvoice__101116511]];
+      var elementIndex : Nat__490723111
+    };
+  stable companyProfiles :
+    {
+      var root :
+        Node__46230540<CompanyId__904278326, CompanyProfile__209218793>;
+      var size : Nat__490723111
+    };
+  stable companyRequests :
+    {
+      var root :
+        Node__46230540<CompanyRequestId__845056555,
+                        CompanyDataRequest__344419162>;
+      var size : Nat__490723111
+    };
+  stable contributions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Contribution__341781706]];
+      var elementIndex : Nat__490723111
+    };
+  stable credentialClaims :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CredentialClaim__760837756]];
+      var elementIndex : Nat__490723111
+    };
+  stable credentialShares :
+    {
+      var root : Node__46230540<Text, CredentialShareRecord__1004725021>;
+      var size : Nat__490723111
+    };
+  stable credentialTypes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Text]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseAcceptances :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserDataLeaseAcceptance__1040533410]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseDeclines :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LeaseDecline__476299900]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaseOffers :
+    {
+      var root :
+        Node__46230540<LeaseOfferId__768404159, LeaseOffer__589267457>;
+      var size : Nat__490723111
+    };
+  stable messaging :
+    {
+      var root : Node__46230540<Text, MessagingEntry__655407835>;
+      var size : Nat__490723111
+    };
+  stable nextAcceptanceId : {var value : Nat};
+  stable nextCategoryId : {var value : Nat};
+  stable nextClaimId : {var value : Nat};
+  stable nextContributionId : {var value : Nat};
+  stable nextCredentialId : {var value : Nat};
+  stable nextInvoiceId : {var value : Nat};
+  stable nextLeaseOfferId : {var value : Nat};
+  stable nextLogId : {var value : Nat};
+  stable nextRatingId : {var value : Nat};
+  stable nextRequestId : {var value : Nat};
+  stable platformFeeCounter : {var value : Nat};
+  stable platformFeeLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PlatformFeeLog__413258055]];
+      var elementIndex : Nat__490723111
+    };
+  stable ratings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserRating__21367961]];
+      var elementIndex : Nat__490723111
+    };
+  stable rewardConfig :
+    {
+      var baseReward : Nat;
+      var bronzeMultiplierBps : Nat;
+      var goldMultiplierBps : Nat;
+      var goldThreshold : Nat;
+      var silverMultiplierBps : Nat;
+      var silverThreshold : Nat
+    };
+  stable sessionKeys :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SessionKey__713647930]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root : Node__46230540<Text, PrivateSession__299544271>;
+      var size : Nat__490723111
+    };
+  stable var stripeConfig : {allowedCountries : [Text]; secretKey : Text};
+  stable stripeCustomers :
+    {
+      var root : Node__46230540<UserId__158757552, StripeCustomer__323382688>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__277265826>;
+      var size : Nat__490723111
+    };
+  stable vaultEntries :
+    {
+      var root : Node__46230540<Text, VaultEntry__77199084>;
+      var size : Nat__490723111
+    };
+  stable vaultEntryCounter : {var value : Nat};
+  stable vaultSubscriptions :
+    {
+      var root : Node__46230540<Text, VaultSubscription__381044098>;
+      var size : Nat__490723111
+    };
+  stable verifiedCredentials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VerifiedCredential__57173105]];
+      var elementIndex : Nat__490723111
+    }
+});

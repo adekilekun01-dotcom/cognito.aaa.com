@@ -1,0 +1,815 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type VerifiedCredentialPublic__1 = 
+ record {
+   credentialType: CredentialType;
+   expiresAt: Timestamp;
+   id: CredentialId;
+   issuedAt: Timestamp;
+   proofHash: text;
+   renewedAt: opt Timestamp;
+   userId: UserId;
+ };
+type VerifiedCredentialPublic = 
+ record {
+   credentialType: text;
+   expiresAt: Timestamp;
+   issuedAt: Timestamp;
+ };
+type VaultType = 
+ variant {
+   coach;
+   user;
+ };
+type VaultSubscriptionStatus = 
+ variant {
+   active;
+   cancelled;
+   suspended;
+ };
+type VaultSubscriptionPublic = 
+ record {
+   id: text;
+   monthlyFee: nat;
+   nextBillingDate: Timestamp;
+   owner: UserId;
+   startDate: Timestamp;
+   status: VaultSubscriptionStatus;
+   vaultType: VaultType;
+ };
+type VaultEntryPublic = 
+ record {
+   createdAt: Timestamp;
+   dataHash: text;
+   encryptedData: text;
+   id: text;
+   owner: UserId;
+   updatedAt: Timestamp;
+ };
+type UserTier = 
+ variant {
+   bronze;
+   gold;
+   silver;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRatingSummary = 
+ record {
+   averageStars: float64;
+   totalRatings: nat;
+ };
+type UserProfilePublic = 
+ record {
+   approvedContributions: nat;
+   contributionCount: nat;
+   createdAt: Timestamp;
+   displayName: text;
+   id: UserId;
+   isSuspended: bool;
+   socialLinks: SocialLinks;
+   stake: nat;
+   tier: UserTier;
+   totalEarnings: nat;
+ };
+type UserId = principal;
+type UserDataLeaseAcceptancePublic = 
+ record {
+   acceptedAt: Timestamp;
+   anonymizationProofHash: opt text;
+   endedAt: opt Timestamp;
+   id: LeaseAcceptanceId;
+   offerId: LeaseOfferId;
+   status: LeaseAcceptanceStatus;
+   totalEarnedCredits: nat;
+   userId: UserId;
+ };
+type UpsertCategoryRequest = 
+ record {
+   description: text;
+   displayOrder: nat;
+   icon: text;
+   id: opt CategoryId;
+   isActive: bool;
+   name: text;
+   rewardRate: nat;
+ };
+type UpdateProfileRequest = 
+ record {
+   displayName: text;
+   email: text;
+   socialLinks: opt SocialLinks;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type SubscriptionType = 
+ variant {
+   aiTwin;
+   clientSeat;
+   coachVault;
+   userVault;
+ };
+type SubscriptionBillingStatus = 
+ variant {
+   active;
+   cancelled;
+   past_due;
+   payment_failed;
+ };
+type SubmitRequest = 
+ record {
+   aiQualityMetadata: opt AiQualityMetadata;
+   categoryId: CategoryId;
+   content: text;
+   contributionType: ContributionType;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeCustomerPublic = 
+ record {
+   billingStatus: SubscriptionBillingStatus;
+   brand: text;
+   expMonth: nat;
+   expYear: nat;
+   last4: text;
+   stripeCustomerId: text;
+   userId: UserId;
+ };
+type SocialLinks = 
+ record {
+   discordUrl: opt text;
+   githubUrl: opt text;
+   instagramUrl: opt text;
+   linkedinUrl: opt text;
+   twitterUrl: opt text;
+   youtubeUrl: opt text;
+ };
+type SessionView = 
+ record {
+   clientId: UserId;
+   coachId: UserId;
+   createdAt: Timestamp;
+   encryptedPayload: text;
+   id: text;
+   isEncrypted: bool;
+   lastActivity: Timestamp;
+   messageCount: nat;
+   payloadHash: text;
+ };
+type SessionKey = 
+ record {
+   publicKeyHint: text;
+   sessionId: text;
+ };
+type RewardConfigPublic = 
+ record {
+   baseReward: nat;
+   bronzeMultiplierBps: nat;
+   goldMultiplierBps: nat;
+   goldThreshold: nat;
+   silverMultiplierBps: nat;
+   silverThreshold: nat;
+ };
+type ReviewRequest = 
+ record {
+   adminNote: text;
+   contributionId: ContributionId;
+   status: ContributionStatus;
+ };
+type RegisterRequest = 
+ record {
+   displayName: text;
+   email: text;
+ };
+type RatingId = nat;
+type PublicProfile = 
+ record {
+   approvedContributions: nat;
+   averageRating: float64;
+   contributionCount: nat;
+   displayName: text;
+   id: UserId;
+   socialLinks:
+    record {
+      discordUrl: opt text;
+      githubUrl: opt text;
+      instagramUrl: opt text;
+      linkedinUrl: opt text;
+      twitterUrl: opt text;
+      youtubeUrl: opt text;
+    };
+   stake: nat;
+   tier: UserTier;
+   totalEarnings: nat;
+   totalRatings: nat;
+   verifiedCredentials: vec VerifiedCredentialPublic;
+ };
+type PublicCredentialView = 
+ record {
+   credentialType: text;
+   expiresAt: opt Timestamp;
+   holderAlias: text;
+   isActive: bool;
+   isRevoked: bool;
+   verificationDate: Timestamp;
+ };
+type PlatformStats = 
+ record {
+   pendingReviewCount: nat;
+   totalApprovedContributions: nat;
+   totalContributions: nat;
+   totalRewardsAllocated: nat;
+   totalUsers: nat;
+ };
+type PlatformRevenue = 
+ record {
+   totalCoachSaasFees: nat;
+   totalMarketplaceFees: nat;
+   totalRevenue: nat;
+   totalSeatFees: nat;
+   totalVaultRevenue: nat;
+ };
+type LeaseOfferStatus = 
+ variant {
+   active;
+   cancelled;
+   expired;
+ };
+type LeaseOfferPublic = 
+ record {
+   companyName: text;
+   dataTypes: vec text;
+   description: text;
+   durationDays: nat;
+   expiresAt: Timestamp;
+   id: LeaseOfferId;
+   monthlyPriceCredits: nat;
+   requestId: CompanyRequestId;
+   startedAt: Timestamp;
+   status: LeaseOfferStatus;
+ };
+type LeaseOfferId = nat;
+type LeaseExportRecord = 
+ record {
+   companyName: text;
+   compensationAmount: float64;
+   dateCreated: int;
+   id: text;
+   status: text;
+ };
+type LeaseAcceptanceStatus = 
+ variant {
+   active;
+   ended;
+ };
+type LeaseAcceptanceId = nat;
+type LeaderboardPeriod = 
+ variant {
+   allTime;
+   monthly;
+   weekly;
+ };
+type LeaderboardEntry = 
+ record {
+   approvedContributions: nat;
+   displayName: text;
+   rank: nat;
+   tier: UserTier;
+   totalContributions: nat;
+   totalEarnings: nat;
+   userId: UserId;
+ };
+type InvoiceStatus = 
+ variant {
+   paid;
+   pending;
+   refunded;
+ };
+type DataExportResponse = 
+ record {
+   contributions: vec ContributionExportRecord;
+   leases: vec LeaseExportRecord;
+   totalContributions: nat;
+   totalLeaseEarnings: float64;
+   totalLeases: nat;
+ };
+type CredentialType = text;
+type CredentialShareRecord = 
+ record {
+   credentialId: text;
+   credentialType: text;
+   holderPrincipal: principal;
+   isRevoked: bool;
+   sharedAt: Timestamp;
+   verificationUrl: text;
+ };
+type CredentialId = nat;
+type CredentialClaimStatus = 
+ variant {
+   pending;
+   rejected;
+   verified;
+ };
+type CredentialClaimPublic = 
+ record {
+   adminNote: opt text;
+   credentialType: CredentialType;
+   id: CredentialClaimId;
+   reviewedAt: opt Timestamp;
+   status: CredentialClaimStatus;
+   submittedAt: Timestamp;
+   userId: UserId;
+   userStatement: text;
+ };
+type CredentialClaimId = nat;
+type ContributionType = 
+ variant {
+   opinion;
+   preference;
+   structured;
+   "text";
+ };
+type ContributionStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type ContributionPublic = 
+ record {
+   adminNote: text;
+   aiQualityMetadata: opt AiQualityMetadata;
+   categoryId: CategoryId;
+   content: text;
+   contributionType: ContributionType;
+   createdAt: Timestamp;
+   id: ContributionId;
+   rewardAllocated: nat;
+   status: ContributionStatus;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type ContributionId = nat;
+type ContributionExportRecord = 
+ record {
+   category: text;
+   content: text;
+   id: text;
+   rewardAmount: float64;
+   status: text;
+   timestamp: int;
+ };
+type CompanyRequestStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type CompanyRequestId = nat;
+type CompanyProfileStatus = 
+ variant {
+   active;
+   pending_approval;
+   suspended;
+ };
+type CompanyProfilePublic = 
+ record {
+   companyName: text;
+   contactEmail: text;
+   createdAt: Timestamp;
+   id: CompanyId;
+   industry: text;
+   status: CompanyProfileStatus;
+   website: text;
+ };
+type CompanyLeaseStatsPublic = 
+ record {
+   dataDownloadCount: nat;
+   lastActivityAt: Timestamp;
+   requestId: CompanyRequestId;
+   totalAccepted: nat;
+   totalDeclined: nat;
+   totalSpend: nat;
+   totalUsersInvited: nat;
+ };
+type CompanyInvoicePublic = 
+ record {
+   amountCharged: nat;
+   id: CompanyInvoiceId;
+   netToUsers: nat;
+   paidAt: opt Timestamp;
+   platformFee: nat;
+   requestId: CompanyRequestId;
+   status: InvoiceStatus;
+ };
+type CompanyInvoiceId = nat;
+type CompanyId = principal;
+type CompanyDataRequestPublic = 
+ record {
+   adminNote: opt text;
+   approvedAt: opt Timestamp;
+   companyName: text;
+   compensationPerUser: nat;
+   dataTypes: vec text;
+   description: text;
+   durationDays: nat;
+   id: CompanyRequestId;
+   linkedPriorRequestId: opt CompanyRequestId;
+   monthlyPriceCredits: nat;
+   privacyAssuranceStatement: text;
+   requestedDataTypes: vec text;
+   status: CompanyRequestStatus;
+   submittedAt: Timestamp;
+   submittedBy: CompanyId;
+   targetCohortSize: nat;
+   useCase: text;
+ };
+type CompanyDashboard = 
+ record {
+   activeLeaseCount: nat;
+   activeRequests: vec CompanyDataRequestPublic;
+   pendingInvoices: vec CompanyInvoicePublic;
+   totalSpend: nat;
+   totalUsersReached: nat;
+ };
+type CoachProfilePublic = 
+ record {
+   bio: text;
+   coach: UserId;
+   createdAt: Timestamp;
+   displayName: text;
+   id: text;
+   isActive: bool;
+   monthlyFee: nat;
+   rating: float64;
+   specialty: text;
+   subscriberCount: nat;
+ };
+type CoachEarnings = 
+ record {
+   activeSeatCount: nat;
+   coachId: UserId;
+   monthlyMrr: nat;
+   seatFeeRevenue: nat;
+   totalRevenue: nat;
+   transactionFeeRevenue: nat;
+ };
+type CoachClientStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type CoachClientRelationshipPublic = 
+ record {
+   clientId: UserId;
+   coachId: UserId;
+   monthlyFee: nat;
+   startDate: Timestamp;
+   status: CoachClientStatus;
+ };
+type CheckoutSessionResult = 
+ variant {
+   err: text;
+   ok: record {
+         sessionId: text;
+         sessionUrl: text;
+       };
+ };
+type CheckoutRequest = 
+ record {
+   cancelUrl: text;
+   coachId: opt text;
+   subscriptionType: SubscriptionType;
+   successUrl: text;
+ };
+type CategoryPublic = 
+ record {
+   description: text;
+   displayOrder: nat;
+   icon: text;
+   id: CategoryId;
+   isActive: bool;
+   name: text;
+   rewardRate: nat;
+ };
+type CategoryId = nat;
+type BillingRecordStatus = 
+ variant {
+   failed;
+   paid;
+   pending;
+   refunded;
+ };
+type BillingRecord = 
+ record {
+   amount: nat;
+   currency: text;
+   id: text;
+   status: BillingRecordStatus;
+   stripeChargeId: text;
+   stripeSessionId: text;
+   subscriptionRef: text;
+   subscriptionType: SubscriptionType;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type AnonymizationLog = 
+ record {
+   acceptanceId: LeaseAcceptanceId;
+   anonymizedAt: Timestamp;
+   id: nat;
+   piiFieldsRemoved: vec text;
+   userId: UserId;
+ };
+type AiTwinSubscriptionStatus = 
+ variant {
+   active;
+   cancelled;
+ };
+type AiTwinSubscriptionPublic = 
+ record {
+   coachId: text;
+   id: text;
+   monthlyFee: nat;
+   startDate: Timestamp;
+   status: AiTwinSubscriptionStatus;
+   subscriber: UserId;
+ };
+type AiQualityMetadata = 
+ record {
+   gradeLetter: text;
+   qualityScore: float64;
+   sentimentLabel: text;
+   wordCount: nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  acceptLeaseOffer: (offerId: LeaseOfferId) ->
+   (variant {
+      err: text;
+      ok: LeaseAcceptanceId;
+    });
+  addClientToCoach: (clientId: UserId) -> (variant {
+                                             err: text;
+                                             ok;
+                                           });
+  adminAllocateReward: (contributionId: ContributionId, amount: nat) -> ();
+  adminDeleteCategory: (categoryId: CategoryId) -> ();
+  adminEditCompanyRequest: (id: CompanyRequestId, companyName: opt text,
+   dataTypes: opt vec text, monthlyPriceCredits: opt nat, durationDays:
+   opt nat, description: opt text) -> (variant {
+                                         err: text;
+                                         ok;
+                                       });
+  adminGetAnonymizationLog: (userId: opt UserId) ->
+   (vec AnonymizationLog) query;
+  adminGetPendingQueue: () -> (vec ContributionPublic) query;
+  adminGetUser: (userId: UserId) -> (opt UserProfilePublic) query;
+  adminListAllCategories: () -> (vec CategoryPublic) query;
+  adminListCompanies: () -> (vec CompanyProfilePublic) query;
+  adminListCompanyRequests: (status: opt CompanyRequestStatus) ->
+   (vec CompanyDataRequestPublic) query;
+  adminListCredentialClaims: (status: opt CredentialClaimStatus) ->
+   (vec CredentialClaimPublic) query;
+  adminListUsers: () -> (vec UserProfilePublic) query;
+  adminReviewCompanyRequest: (id: CompanyRequestId, approve: bool, note:
+   opt text) -> (variant {
+                   err: text;
+                   ok;
+                 });
+  adminReviewContribution: (req: ReviewRequest) -> (ContributionPublic);
+  adminReviewCredentialClaim: (claimId: CredentialClaimId, approve: bool,
+   note: opt text) -> (variant {
+                         err: text;
+                         ok;
+                       });
+  adminSetMessagingKey: (key: text, value: text) -> ();
+  adminSetUserSuspended: (userId: UserId, suspended: bool) -> ();
+  adminUpdateCompanyStatus: (companyId: CompanyId, status:
+   CompanyProfileStatus) -> (variant {
+                               err: text;
+                               ok;
+                             });
+  adminUpdateRewardConfig: (config: RewardConfigPublic) -> ();
+  adminUpsertCategory: (req: UpsertCategoryRequest) -> (CategoryPublic);
+  appendToSession: (sessionId: text, encryptedPayload: text, payloadHash:
+   text) -> (SessionView);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelAiTwinSubscription: (subscriptionId: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  cancelSubscription: (subscriptionType: SubscriptionType) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  cancelVaultSubscription: () -> (variant {
+                                    err: text;
+                                    ok;
+                                  });
+  confirmCheckoutSession: (sessionId: text, subscriptionType:
+   SubscriptionType, subscriptionRef: text) -> (variant {
+                                                  err: text;
+                                                  ok;
+                                                });
+  createCheckoutSession: (req: CheckoutRequest) -> (CheckoutSessionResult);
+  createCoachProfile: (displayName: text, specialty: text, bio: text,
+   monthlyFee: nat) -> (variant {
+                          err: text;
+                          ok: text;
+                        });
+  createPortalSession: (returnUrl: text) -> (variant {
+                                               err: text;
+                                               ok: text;
+                                             });
+  createPrivateSession: (coachId: principal, encryptedPayload: text,
+   payloadHash: text, publicKeyHint: text) -> (SessionView);
+  createVaultEntry: (encryptedData: text, dataHash: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  declineLeaseOffer: (offerId: LeaseOfferId) -> ();
+  deleteVaultEntry: (entryId: text) -> (variant {
+                                          err: text;
+                                          ok;
+                                        });
+  downloadInvoice: (invoiceId: CompanyInvoiceId) ->
+   (opt CompanyInvoicePublic) query;
+  exportUserData: (startDate: opt int, endDate: opt int, category:
+   opt text) -> (DataExportResponse) query;
+  getBillingHistoryForUser: (userId: UserId) -> (vec BillingRecord) query;
+  getCallerUserProfile: () -> (opt UserProfilePublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCoachEarnings: (coachId: UserId) -> (CoachEarnings) query;
+  getCompanyDashboard: () -> (CompanyDashboard) query;
+  getCompanyInvoices: () -> (vec CompanyInvoicePublic) query;
+  getCompanyLeaseStats: (requestId: CompanyRequestId) ->
+   (opt CompanyLeaseStatsPublic) query;
+  getContribution: (id: ContributionId) -> (opt ContributionPublic) query;
+  getExpiringCredentials: () -> (vec VerifiedCredentialPublic__1) query;
+  getLeaderboard: (period: LeaderboardPeriod, limit: nat) ->
+   (vec LeaderboardEntry) query;
+  getMyActiveLeases: () -> (vec UserDataLeaseAcceptancePublic) query;
+  getMyAiTwinSubscriptions: () -> (vec AiTwinSubscriptionPublic) query;
+  getMyBillingHistory: () -> (vec BillingRecord) query;
+  getMyClients: () -> (vec CoachClientRelationshipPublic) query;
+  getMyCompanyProfile: () -> (opt CompanyProfilePublic) query;
+  getMyContributions: () -> (vec ContributionPublic) query;
+  getMyCredentialClaims: () -> (vec CredentialClaimPublic) query;
+  getMyLeaseAcceptances: () -> (vec UserDataLeaseAcceptancePublic) query;
+  getMyPaymentMethod: () -> (opt StripeCustomerPublic) query;
+  getMyPrivateSessions: () -> (vec SessionView) query;
+  getMySharedCredentials: () -> (vec CredentialShareRecord) query;
+  getMyVaultEntries: () -> (vec VaultEntryPublic) query;
+  getMyVaultSubscription: () -> (opt VaultSubscriptionPublic) query;
+  getMyVerifiedCredentials: () -> (vec VerifiedCredentialPublic__1) query;
+  getPlatformMessaging: () -> (vec record {
+                                     text;
+                                     text;
+                                   }) query;
+  getPlatformRevenue: () -> (PlatformRevenue) query;
+  getPlatformStats: () -> (PlatformStats) query;
+  getPublicCredential: (credentialId: CredentialId, holderPrincipalText:
+   text) -> (opt PublicCredentialView) query;
+  getPublicProfile: (userId: UserId) -> (opt PublicProfile) query;
+  getRewardConfig: () -> (RewardConfigPublic) query;
+  getSessionKeys: (sessionId: text) -> (vec SessionKey) query;
+  getStripeSessionStatus: (sessionId: text) ->
+   (variant {
+      err: text;
+      ok: StripeSessionStatus;
+    });
+  getUserRating: (userId: UserId) -> (UserRatingSummary) query;
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listActiveCoachProfiles: () -> (vec CoachProfilePublic) query;
+  listActiveLeaseOffers: () -> (vec LeaseOfferPublic) query;
+  listAvailableCredentialTypes: () -> (vec text) query;
+  listCategories: () -> (vec CategoryPublic) query;
+  processStripeWebhook: (payload: text, _signature: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  rateUser: (userId: UserId, stars: nat) ->
+   (variant {
+      err: text;
+      ok: RatingId;
+    });
+  registerCompany: (companyName: text, contactEmail: text, industry: 
+   text, website: text) -> (variant {
+                              err: text;
+                              ok;
+                            });
+  registerProfile: (req: RegisterRequest) -> (UserProfilePublic);
+  removeClientFromCoach: (clientId: UserId) -> (variant {
+                                                  err: text;
+                                                  ok;
+                                                });
+  renewCredential: (credentialId: CredentialId) -> (variant {
+                                                      err: text;
+                                                      ok;
+                                                    });
+  requestLeaseRenewal: (originalRequestId: CompanyRequestId,
+   updatedCompanyName: opt text, updatedDataTypes: opt vec text,
+   updatedMonthlyPriceCredits: opt nat, updatedDurationDays: opt nat,
+   updatedDescription: opt text, updatedTargetCohortSize: opt nat,
+   updatedCompensationPerUser: opt nat, updatedPrivacyAssuranceStatement:
+   opt text, updatedUseCase: opt text, updatedRequestedDataTypes:
+   opt vec text) -> (variant {
+                       err: text;
+                       ok: CompanyRequestId;
+                     });
+  revokeCredentialShare: (credentialId: CredentialId) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  savePaymentMethod: (stripeCustomerId: text, stripeSubscriptionId: text,
+   last4: text, brand: text, expMonth: nat, expYear: nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  setStripeConfiguration: (secretKey: text, allowedCountries: vec text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  shareCredential: (credentialId: CredentialId) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  storeCredentialProof: (claimId: CredentialClaimId, proofHash: text) ->
+   (variant {
+      err: text;
+      ok: CredentialId;
+    });
+  submitCompanyLeaseRequest: (companyName: text, dataTypes: vec text,
+   monthlyPriceCredits: nat, durationDays: nat, description: text,
+   targetCohortSize: nat, compensationPerUser: nat,
+   privacyAssuranceStatement: text, useCase: text, requestedDataTypes:
+   vec text) -> (variant {
+                   err: text;
+                   ok: CompanyRequestId;
+                 });
+  submitCompanyRequest: (companyName: text, dataTypes: vec text,
+   monthlyPriceCredits: nat, durationDays: nat, description: text) ->
+   (variant {
+      err: text;
+      ok: CompanyRequestId;
+    });
+  submitContribution: (req: SubmitRequest) -> (ContributionPublic);
+  submitCredentialClaim: (credentialType: CredentialType, userStatement:
+   text) -> (variant {
+               err: text;
+               ok: CredentialClaimId;
+             });
+  subscribeToAiTwin: (coachId: text) -> (variant {
+                                           err: text;
+                                           ok: text;
+                                         });
+  subscribeToVault: (vaultType: VaultType) -> (variant {
+                                                 err: text;
+                                                 ok: text;
+                                               });
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCallerProfile: (req: UpdateProfileRequest) -> (UserProfilePublic);
+  verifySessionIntegrity: (sessionId: text, providedHash: text) ->
+   (bool) query;
+  verifyUserCredential: (userId: UserId, credentialType: CredentialType) ->
+   (bool) query;
+}

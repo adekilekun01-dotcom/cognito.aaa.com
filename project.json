@@ -1,0 +1,30 @@
+{
+  "overview": "Cognito is a Universal Basic Income and data monetization platform where users earn rewards by contributing data for AI training. Features a two-sided marketplace for data leasing, coach AI Twin subscriptions, encrypted Vault storage, ZKP credential verification, Stripe billing, and public user profiles with social links and peer ratings.",
+  "features": [
+    "UBI earnings from data contributions",
+    "ZKP credential verification with expiration and renewal",
+    "Stripe recurring subscriptions (coach Vault, user Vault, AI Twin)",
+    "Real Stripe key configuration in admin panel",
+    "Credential expiration tracking and manual renewal flow",
+    "Social links on user profiles (Twitter/X, LinkedIn, GitHub, Discord, YouTube, Instagram)",
+    "Public user profiles with tier, earnings, contributions, and peer star ratings",
+    "Data leasing marketplace with accept/decline flow",
+    "Coach AI Twin marketplace",
+    "End-to-end encrypted Vault sessions",
+    "Admin revenue dashboard",
+    "Company portal for data lease requests"
+  ],
+  "category": "fintech-data-marketplace",
+  "tags": [
+    "ubi",
+    "data-monetization",
+    "marketplace",
+    "stripe",
+    "credentials",
+    "zkp",
+    "social-profiles",
+    "coach-platform",
+    "internet-computer"
+  ],
+  "last_updated": "2026-05-11T20:01:10.842Z"
+}
